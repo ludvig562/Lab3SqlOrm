@@ -13,7 +13,7 @@ namespace Lab3SqlOrm
             GymnasiumDBContext context = new GymnasiumDBContext();
 
             bool isRunning = true;
-            while (isRunning)
+            while (isRunning)// Loops the menú
             {
                 Console.WriteLine("Vad vill du göra?\n" +
                     "(1) Hämta alla elever\n" +
@@ -29,6 +29,7 @@ namespace Lab3SqlOrm
                     Console.WriteLine("ange ett giltigt tal");
                 }
 
+                // Runs the selected menu option
                 switch (menuchoice)
                 {
                     case 1:
@@ -56,11 +57,13 @@ namespace Lab3SqlOrm
 
         }
 
+        // Gets all students and lets the user choose how to sort them
         public static void GetStudents(GymnasiumDBContext context)
         {
             Console.WriteLine("Hur vill du sortera studenterna?\n" +
                 "Förnamn(1) eller efternamn(2)");
 
+            // Stores whether to sort by first name or last name
             int sortOptionOne = 0;
             while (!int.TryParse(Console.ReadLine(), out sortOptionOne))
             {
@@ -69,12 +72,14 @@ namespace Lab3SqlOrm
 
             Console.WriteLine("stigande(1) eller fallande(2) årdning?");
 
+            // Stores whether the sort order should be ascending or descending
             int sortOptionTwo = 0;
             while (!int.TryParse(Console.ReadLine(), out sortOptionTwo))
             {
                 Console.WriteLine("ange ett giltigt tal");
             }
 
+            // if statment that sorts the students bassed on the user sort choise
             if (sortOptionOne == 1)
             {
                 if (sortOptionTwo == 1)
@@ -102,10 +107,12 @@ namespace Lab3SqlOrm
             Console.ReadLine();
         }
 
+        // Gets students from a selected class and sorts them
         public static void GetStudentsInClass(GymnasiumDBContext context)
         {
             Console.WriteLine("Vilken Class vill du hämta studenter från?");
 
+            // Shows all classes and their IDs
             context.SchoolClasses.ToList().ForEach(s => Console.WriteLine($"{s.Id} {s.Name}"));
 
             Console.WriteLine("Ange klass Id");
@@ -134,6 +141,7 @@ namespace Lab3SqlOrm
                 Console.WriteLine("ange ett giltigt tal");
             }
 
+            // Selects the query based on the chosen sorting options using a switch expression with a tuple
             List<Student> studentList = (sortOptionOne, sortOptionTwo) switch
             {
                 (1,1) => context.Students.OrderBy(s => s.FirstName).Where(s => s.ClassId == sClass).ToList(),
@@ -143,12 +151,14 @@ namespace Lab3SqlOrm
                 _ => context.Students.Where(s => s.ClassId == sClass).ToList()
             };
 
+            // Prints each student in the selected class
             studentList.ForEach(s => Console.WriteLine($"{s.FirstName} {s.LastName}"));
 
             Console.WriteLine("Tryck enter för att gå tillbaka");
             Console.ReadLine();
         }
 
+        // Creates a new student from the user's input
         public static void AddStudents(GymnasiumDBContext context)
         {
             Console.WriteLine("Ange elevens förnamn:");
@@ -167,6 +177,7 @@ namespace Lab3SqlOrm
                 Console.WriteLine("ange ett giltigt tal");
             }
 
+            // Creates a student object with the entered information
             var newStudent = new Student
             {
                 FirstName = firstName,
@@ -175,16 +186,18 @@ namespace Lab3SqlOrm
                 ClassId = classId
             };
 
+            // Adds the new student to the database context
             context.Students.Add(newStudent);
 
+            // Saves the changes to the database
             context.SaveChanges();
-
             Console.WriteLine("Succsesfully added a student");
 
             Console.WriteLine("Tryck enter för att gå tillbaka");
             Console.ReadLine();
         }
 
+        // Gets staff members, optionally filtered by role, and sorts them
         public static void GetStaff(GymnasiumDBContext context)
         {
             Console.WriteLine("Vilka anstälda vill du se?\n" +
@@ -238,6 +251,7 @@ namespace Lab3SqlOrm
             Console.ReadLine();
         }
 
+        // Creates a new staff member from the user's input
         public static void AddStaff(GymnasiumDBContext context)
         {
             Console.WriteLine("Ange personalens förnamn:");
@@ -248,6 +262,7 @@ namespace Lab3SqlOrm
 
             Console.WriteLine("Ange role ID:");
 
+            // Shows all roles and their IDs
             context.Roles.ToList().ForEach(r => Console.WriteLine($"{r.Id} {r.Name}"));
 
             int roleId = 0;
@@ -256,6 +271,7 @@ namespace Lab3SqlOrm
                 Console.WriteLine("ange ett giltigt tal");
             }
 
+            // Creates a staff object with the entered information
             var newStaff = new Staff()
             {
                 FirstName = firstName,
